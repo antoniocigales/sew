@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE etapa SYSTEM "etapa.dtd">
+<etapa tipoEtapa="media-montaña">
+    <nombreEtapa>Almuñécar a Loja</nombreEtapa>
+    <numeroEtapa>13</numeroEtapa>
+    <longitudEtapa unidades="km">192.8</longitudEtapa>
+    <fechaEtapa>2026-09-04</fechaEtapa>
+    <tiempoGanador>PT4H34M0S</tiempoGanador>
+    <velocidadGanador unidades="km/h">42.22</velocidadGanador>
+    <desnivelEtapa unidades="m">3404</desnivelEtapa>
+    <ciudadInicio>Almuñécar</ciudadInicio>
+    <ciudadFinal>Loja</ciudadFinal>
+
+    <referencias>
+        <referencia>https://www.lavuelta.es/es/etapa-13</referencia>
+        <referencia>https://www.visitalmunecar.es/</referencia>
+        <referencia>https://lojaturismo.com/</referencia>
+    </referencias>
+
+    <multimedia>
+        <fotos>
+            <foto>multimedia/salida-almunecar.jpg</foto>
+            <foto>multimedia/llegada-loja.jpg</foto>
+            <foto>multimedia/podio-etapa.jpg</foto>
+        </fotos>
+        <videos>
+            <video>multimedia/video1-etapa.mp4</video>
+            <video>multimedia/video2-etapa.mp4</video>
+        </videos>
+        <sonidos>
+            <sonido>multimedia/audio1-etapa.mp3</sonido>
+            <sonido>multimedia/audio2-etapa.mp3</sonido>
+        </sonidos>
+    </multimedia>
+
+    <lugarSalida>
+        <longitud unidades="grados">-3.6906</longitud>
+        <latitud unidades="grados">36.7339</latitud>
+        <altitud unidades="m">20</altitud>
+    </lugarSalida>
+
+    <lugarLlegada>
+        <longitud unidades="grados">-4.1514</longitud>
+        <latitud unidades="grados">37.1687</latitud>
+        <altitud unidades="m">475</altitud>
+    </lugarLlegada>
+
+    <puntosAnonimos>
+        <puntoAnonimo nombre="Salobreña">
+            <longitud unidades="grados">-3.5866</longitud>
+            <latitud unidades="grados">36.7446</latitud>
+            <altitud unidades="m">40</altitud>
+            <distancia unidades="km">5.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Cruce dirección Los Guájares">
+            <longitud unidades="grados">-3.5600</longitud>
+            <latitud unidades="grados">36.8000</latitud>
+            <altitud unidades="m">100</altitud>
+            <distancia unidades="km">16.60</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Guájar Faragüit">
+            <longitud unidades="grados">-3.5980</longitud>
+            <latitud unidades="grados">36.8440</latitud>
+            <altitud unidades="m">450</altitud>
+            <distancia unidades="km">23.60</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.5930</longitud>
+            <latitud unidades="grados">36.8620</latitud>
+            <altitud unidades="m">640</altitud>
+            <distancia unidades="km">27.50</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.5800</longitud>
+            <latitud unidades="grados">36.8950</latitud>
+            <altitud unidades="m">700</altitud>
+            <distancia unidades="km">35.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Pinos del Valle">
+            <longitud unidades="grados">-3.5680</longitud>
+            <latitud unidades="grados">36.9120</latitud>
+            <altitud unidades="m">790</altitud>
+            <distancia unidades="km">38.80</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Restábal">
+            <longitud unidades="grados">-3.5450</longitud>
+            <latitud unidades="grados">36.9180</latitud>
+            <altitud unidades="m">560</altitud>
+            <distancia unidades="km">42.90</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Lecrín">
+            <longitud unidades="grados">-3.5550</longitud>
+            <latitud unidades="grados">36.9380</latitud>
+            <altitud unidades="m">790</altitud>
+            <distancia unidades="km">48.20</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Dúrcal">
+            <longitud unidades="grados">-3.5650</longitud>
+            <latitud unidades="grados">36.9880</latitud>
+            <altitud unidades="m">790</altitud>
+            <distancia unidades="km">53.30</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Padul">
+            <longitud unidades="grados">-3.6250</longitud>
+            <latitud unidades="grados">37.0240</latitud>
+            <altitud unidades="m">745</altitud>
+            <distancia unidades="km">61.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Rotonda dirección Otívar">
+            <longitud unidades="grados">-3.6500</longitud>
+            <latitud unidades="grados">37.0450</latitud>
+            <altitud unidades="m">800</altitud>
+            <distancia unidades="km">65.80</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.6650</longitud>
+            <latitud unidades="grados">37.0400</latitud>
+            <altitud unidades="m">870</altitud>
+            <distancia unidades="km">67.80</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.6900</longitud>
+            <latitud unidades="grados">37.0340</latitud>
+            <altitud unidades="m">990</altitud>
+            <distancia unidades="km">72.50</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.7050</longitud>
+            <latitud unidades="grados">37.0240</latitud>
+            <altitud unidades="m">1130</altitud>
+            <distancia unidades="km">77.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.7180</longitud>
+            <latitud unidades="grados">37.0120</latitud>
+            <altitud unidades="m">1250</altitud>
+            <distancia unidades="km">80.50</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.7700</longitud>
+            <latitud unidades="grados">36.9800</latitud>
+            <altitud unidades="m">1130</altitud>
+            <distancia unidades="km">88.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Jayena">
+            <longitud unidades="grados">-3.8231</longitud>
+            <latitud unidades="grados">36.9505</latitud>
+            <altitud unidades="m">915</altitud>
+            <distancia unidades="km">93.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Cruce dirección Pantano de los Bermejales">
+            <longitud unidades="grados">-3.8800</longitud>
+            <latitud unidades="grados">36.9750</latitud>
+            <altitud unidades="m">900</altitud>
+            <distancia unidades="km">100.60</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Pantano de los Bermejales">
+            <longitud unidades="grados">-3.8850</longitud>
+            <latitud unidades="grados">36.9950</latitud>
+            <altitud unidades="m">860</altitud>
+            <distancia unidades="km">104.30</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.8900</longitud>
+            <latitud unidades="grados">37.0350</latitud>
+            <altitud unidades="m">1040</altitud>
+            <distancia unidades="km">110.50</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Cruce dirección El Turro">
+            <longitud unidades="grados">-3.9200</longitud>
+            <latitud unidades="grados">37.0700</latitud>
+            <altitud unidades="m">820</altitud>
+            <distancia unidades="km">117.80</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="El Turro">
+            <longitud unidades="grados">-3.9380</longitud>
+            <latitud unidades="grados">37.1360</latitud>
+            <altitud unidades="m">700</altitud>
+            <distancia unidades="km">127.90</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Loreto">
+            <longitud unidades="grados">-3.9500</longitud>
+            <latitud unidades="grados">37.1900</latitud>
+            <altitud unidades="m">690</altitud>
+            <distancia unidades="km">136.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Brácana">
+            <longitud unidades="grados">-3.9680</longitud>
+            <latitud unidades="grados">37.2140</latitud>
+            <altitud unidades="m">640</altitud>
+            <distancia unidades="km">141.50</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-3.9900</longitud>
+            <latitud unidades="grados">37.2450</latitud>
+            <altitud unidades="m">620</altitud>
+            <distancia unidades="km">148.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-4.0030</longitud>
+            <latitud unidades="grados">37.2700</latitud>
+            <altitud unidades="m">850</altitud>
+            <distancia unidades="km">152.00</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Montefrío">
+            <longitud unidades="grados">-4.0098</longitud>
+            <latitud unidades="grados">37.3217</latitud>
+            <altitud unidades="m">834</altitud>
+            <distancia unidades="km">159.50</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Cruce dirección Huétor-Tájar">
+            <longitud unidades="grados">-4.0600</longitud>
+            <latitud unidades="grados">37.3000</latitud>
+            <altitud unidades="m">780</altitud>
+            <distancia unidades="km">165.20</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="La Fábrica">
+            <longitud unidades="grados">-4.0550</longitud>
+            <latitud unidades="grados">37.2250</latitud>
+            <altitud unidades="m">520</altitud>
+            <distancia unidades="km">178.30</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados">-4.0950</longitud>
+            <latitud unidades="grados">37.1800</latitud>
+            <altitud unidades="m">470</altitud>
+            <distancia unidades="km">186.00</distancia>
+        </puntoAnonimo>
+    </puntosAnonimos>
+
+    <hitosImportantes>
+        <puertos>
+            <puertoMontaña categoria="1-Categoría" nombre="Venta de la Cebada">
+                <longitud unidades="grados">-3.5880</longitud>
+                <latitud unidades="grados">36.8780</latitud>
+                <altitud unidades="m">820</altitud>
+                <distancia unidades="km">31.20</distancia>
+            </puertoMontaña>
+            <puertoMontaña categoria="3-Categoría" nombre="Alto del Legionario">
+                <longitud unidades="grados">-3.7300</longitud>
+                <latitud unidades="grados">37.0000</latitud>
+                <altitud unidades="m">1348</altitud>
+                <distancia unidades="km">83.40</distancia>
+            </puertoMontaña>
+            <puertoMontaña categoria="2-Categoría" nombre="Puerto de Granada">
+                <longitud unidades="grados">-4.0100</longitud>
+                <latitud unidades="grados">37.2900</latitud>
+                <altitud unidades="m">1034</altitud>
+                <distancia unidades="km">155.40</distancia>
+            </puertoMontaña>
+        </puertos>
+
+        <sprints>
+            <sprintIntermedio nombre="Tocón" bonificacion="6-4-2 s">
+                <longitud unidades="grados">-3.9820</longitud>
+                <latitud unidades="grados">37.2317</latitud>
+                <altitud unidades="m">610</altitud>
+                <distancia unidades="km">145.00</distancia>
+            </sprintIntermedio>
+        </sprints>
+    </hitosImportantes>
+
+    <clasificacion>
+        <clasificacionEtapa>
+            <clasificado1>Wout van Aert</clasificado1>
+            <clasificado2 diferencia="PT0S">Valentin Paret-Peintre</clasificado2>
+            <clasificado3 diferencia="PT24S">Matthew Brennan</clasificado3>
+        </clasificacionEtapa>
+
+        <clasificacionGeneral>
+            <clasificado1General tiempo="PT45H8M51S">Enric Mas</clasificado1General>
+            <clasificado2General diferencia="PT1M45S">Primož Roglič</clasificado2General>
+            <clasificado3General diferencia="PT2M6S">Felix Gall</clasificado3General>
+        </clasificacionGeneral>
+
+        <clasificacionEquipos>
+            <equipo1 tiempo="PT135H42M21S">Decathlon CMA CGM</equipo1>
+            <equipo2 diferencia="PT1H7M36S">Bahrain Victorious</equipo2>
+            <equipo3 diferencia="PT1H11M13S">Netcompany INEOS</equipo3>
+        </clasificacionEquipos>
+    </clasificacion>
+</etapa>

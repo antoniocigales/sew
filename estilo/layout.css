@@ -1,0 +1,323 @@
+/* ***************************************/
+/*           LaVuelta2026                */
+/*          Estilos layout               */
+/* ***************************************/
+/*    DATOS ESTUDIANTE                   */
+/* --------------------------------------*/
+/*  Nombre y Apellidos: Antonio Cigales Roces */
+/*  Correo electrónico (uniovi): uo307137@uniovi.es */
+/*  Grupo de laboratorio: 3              */
+/* ***************************************/
+
+/* ***************************************/
+/* Estructura general (Grid Areas)       */
+/* ***************************************/
+
+/* Especificidad: 001 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+        "cabecera"
+        "buscador"
+        "migas"
+        "contenido"
+        "pie";
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Especificidad: 001 */
+header {
+    grid-area: cabecera;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1em;
+}
+
+/* Especificidad: 004 */
+body > header + search + nav {
+    grid-area: migas;
+    padding: 0 1em;
+}
+
+/* Especificidad: 001 */
+main {
+    grid-area: contenido;
+    padding: 0 1em;
+    min-width: 0;
+}
+
+/* Especificidad: 001 */
+footer {
+    grid-area: pie;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5em 1em;
+}
+
+/* Especificidad: 002, 002 */
+footer p,
+footer address {
+    margin: 0.2em 0;
+}
+
+/* Menú de navegación de la cabecera */
+/* Especificidad: 002 */
+header > nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 1em;
+}
+
+/* Botón del menú para móviles: oculto en escritorio */
+/* Especificidad: 002 */
+header > button {
+    display: none;
+}
+
+/* ***************************************/
+/* Buscador                              */
+/* ***************************************/
+
+/* Especificidad: 001 */
+search {
+    grid-area: buscador;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.2em 0.5em;
+    margin: 0.5em 1em 0.5em 0;
+    border: 0.1em solid var(--color-principal); /* ADVERTENCIA: las variables CSS no se comprueban estáticamente; --color-principal está definida en :root (estilo.css) */
+}
+
+/* Especificidad: 003 */
+search > label > img {
+    display: block;
+    height: 1.2em;
+    cursor: pointer;
+}
+
+/* ***************************************/
+/* Ciclista: datos personales (Flexbox)  */
+/* ***************************************/
+
+/* Especificidad: 002 */
+section:has(picture) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > h3 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > picture {
+    order: 1;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > ul {
+    order: 2;
+    list-style: none;
+}
+
+/* ***************************************/
+/* Ciclista: multimedia (Flexbox)        */
+/* ***************************************/
+
+/* Especificidad: 002 */
+section:has(video) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* ***************************************/
+/* Equipo: alineación (Grid)             */
+/* ***************************************/
+
+/* Especificidad: 003 */
+section:has(article + article) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 004 */
+section:has(article + article) > h3 {
+    grid-column: 1 / -1;
+}
+
+/* ***************************************/
+/* Juegos: formulario (Flexbox)          */
+/* ***************************************/
+
+/* Especificidad: 001 */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 40em;
+    max-width: 100%;
+}
+
+/* Especificidad: 002 */
+form > fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    min-width: 0;
+}
+
+/* Especificidad: 003 */
+form > fieldset > fieldset {
+    border: none;
+    min-width: 0;
+}
+
+/* Los controles no deben superar el ancho del formulario (p. ej. textarea con cols="50") */
+/* Especificidad: 002, 002, 002 */
+form input,
+form select,
+form textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Especificidad: 002 */
+form > button {
+    align-self: center;
+    margin-top: 1em;
+}
+
+/* ***************************************/
+/* Etapa: multimedia y mapa dinámico     */
+/* ***************************************/
+
+/* Imágenes y vídeos generados (fotos de la etapa, altimetría) sin superar el ancho del contenido */
+/* Especificidad: 002, 002 */
+main img,
+main video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Contenedor del mapa dinámico de Leaflet: necesita una altura explícita para mostrarse.
+   Se usa rem porque Leaflet fija un tamaño de letra de 12px en el contenedor (em quedaría pequeño) */
+/* Especificidad: 003 */
+main > section > div {
+    width: 100%;
+    height: 34rem;
+}
+
+/* ***************************************/
+/* Tabletas                              */
+/* ***************************************/
+@media (max-width: 1024px) {
+
+    /* Especificidad: 004 */
+    body > header + search + nav {
+        display: none;
+    }
+
+    /* Especificidad: 001 */
+    header {
+        flex-direction: column;
+        align-items: stretch; /* ADVERTENCIA: redefinición de la propiedad con valor original center */
+    }
+
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /* ADVERTENCIA: redefinición de la propiedad con valor original none */
+        align-self: center;
+        margin-bottom: 0.5em;
+    }
+
+    /* Menú cerrado */
+    /* Especificidad: 002 */
+    header > nav {
+        display: none; /* ADVERTENCIA: redefinición de la propiedad con valor original flex */
+        justify-content: space-evenly;
+    }
+
+    /* Menú abierto */
+    /* Especificidad: 012 */
+    header > nav.abierto {
+        display: flex; /* ADVERTENCIA: redefinición de la propiedad con valor original none */
+        flex-direction: column;
+        gap: 1em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em 1em */
+    }
+
+    /* Especificidad: 003 */
+    section:has(article + article) {
+        grid-template-columns: repeat(2, 1fr); /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+}
+
+/* ***************************************/
+/* Móviles                               */
+/* ***************************************/
+@media (max-width: 768px) {
+
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /* ADVERTENCIA: redefinición de la propiedad con valor original none */
+        margin-bottom: 0.5em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em (media query de tabletas); se repite porque el botón se configura en ambas media queries */
+    }
+
+    /* Menú cerrado */
+    /* Especificidad: 002 */
+    header > nav {
+        display: none; /* ADVERTENCIA: redefinición de la propiedad con valor original flex */
+        align-items: center;
+    }
+
+    /* Menú abierto */
+    /* Especificidad: 012 */
+    header > nav.abierto {
+        display: flex; /* ADVERTENCIA: redefinición de la propiedad con valor original none */
+        flex-direction: column; /* ADVERTENCIA: redefinición de la propiedad con valor original column (media query de tabletas); se repite porque el menú abierto se configura en ambas media queries */
+        gap: 1em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em 1em */
+    }
+
+    /* Especificidad: 003 */
+    section:has(article + article) {
+        grid-template-columns: 1fr; /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
+    }
+
+    /* Especificidad: 001 */
+    video {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Especificidad: 001 */
+    audio {
+        width: 100%;
+    }
+
+    /* Mapa dinámico: ocupa todo el ancho y reduce su altura en pantallas pequeñas */
+    /* Especificidad: 003 */
+    main > section > div {
+        height: 24rem; /* ADVERTENCIA: redefinición de la propiedad con valor original 34rem */
+    }
+
+    /* Carrusel de imágenes de index.html: ocupa todo el ancho de la pantalla */
+    /* Especificidad: 003 */
+    article h2 + img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}

@@ -1,0 +1,108 @@
+<!-- ===================== ELEMENTO RAÍZ ===================== -->
+<!ELEMENT etapa (nombreEtapa, numeroEtapa, longitudEtapa, fechaEtapa,
+                 tiempoGanador, velocidadGanador, desnivelEtapa,
+                 ciudadInicio, ciudadFinal,
+                 referencias, multimedia,
+                 lugarSalida, lugarLlegada,
+                 puntosAnonimos,
+                 hitosImportantes, clasificacion)>
+
+<!-- ===================== DATOS GENERALES ===================== -->
+<!ATTLIST etapa tipoEtapa  (llana|montaña|contrarreloj-individual|contrarreloj-por-equipos|media-montaña) #REQUIRED>
+<!ELEMENT nombreEtapa      (#PCDATA)>
+<!ELEMENT numeroEtapa      (#PCDATA)>
+
+<!ELEMENT longitudEtapa    (#PCDATA)>
+<!ATTLIST longitudEtapa    unidades  CDATA #REQUIRED>
+
+<!ELEMENT fechaEtapa       (#PCDATA)>
+<!ELEMENT tiempoGanador    (#PCDATA)>
+
+<!ELEMENT velocidadGanador (#PCDATA)>
+<!ATTLIST velocidadGanador unidades  CDATA #REQUIRED>
+
+<!ELEMENT desnivelEtapa    (#PCDATA)>
+<!ATTLIST desnivelEtapa    unidades  CDATA #REQUIRED>
+
+<!ELEMENT ciudadInicio     (#PCDATA)>
+<!ELEMENT ciudadFinal      (#PCDATA)>
+
+
+<!-- ===================== REFERENCIAS (mínimo 3) ===================== -->
+<!ELEMENT referencias (referencia, referencia, referencia+)>
+<!ELEMENT referencia  (#PCDATA)>
+
+<!-- ===================== MULTIMEDIA ===================== -->
+<!ELEMENT multimedia (fotos, videos, sonidos)>
+<!ELEMENT fotos      (foto+)>
+<!ELEMENT foto       (#PCDATA)>
+<!ELEMENT videos     (video+)>
+<!ELEMENT video      (#PCDATA)>
+<!ELEMENT sonidos    (sonido+)>
+<!ELEMENT sonido     (#PCDATA)>
+
+<!-- ===================== COORDENADAS ===================== -->
+<!ELEMENT lugarSalida  (longitud, latitud, altitud)>
+<!ELEMENT lugarLlegada (longitud, latitud, altitud)>
+
+<!ELEMENT longitud  (#PCDATA)>
+<!ATTLIST longitud  unidades CDATA #REQUIRED>
+<!ELEMENT latitud   (#PCDATA)>
+<!ATTLIST latitud   unidades CDATA #REQUIRED>
+<!ELEMENT altitud   (#PCDATA)>
+<!ATTLIST altitud   unidades CDATA #REQUIRED>
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidades CDATA #REQUIRED>
+
+<!-- ===================== PUNTOS ANÓNIMOS ===================== -->
+<!ELEMENT puntosAnonimos (puntoAnonimo+)>
+<!ELEMENT puntoAnonimo   (longitud, latitud, altitud, distancia)>
+<!ATTLIST puntoAnonimo   nombre CDATA #IMPLIED>
+
+<!-- ===================== HITOS IMPORTANTES ===================== -->
+<!ELEMENT hitosImportantes (puertos, sprints)>
+
+<!ELEMENT puertos       (puertoMontaña*)>
+<!ELEMENT puertoMontaña (longitud, latitud, altitud, distancia)>
+<!ATTLIST puertoMontaña categoria (1-Categoría | 2-Categoría | 3-Categoría | Categoría-Especial | Bonificados) #REQUIRED
+                        nombre    CDATA #IMPLIED>
+
+<!-- En La Vuelta 2026 el sprint intermedio también da bonificación: se indica con el atributo bonificacion -->
+<!ELEMENT sprints          (sprintIntermedio | sprintBonificado)+>
+<!ELEMENT sprintIntermedio (longitud, latitud, altitud, distancia)>
+<!ATTLIST sprintIntermedio nombre       CDATA #IMPLIED
+                           bonificacion CDATA #IMPLIED>
+<!ELEMENT sprintBonificado (longitud, latitud, altitud, distancia)>
+<!ATTLIST sprintBonificado nombre CDATA #IMPLIED>
+
+<!-- ===================== CLASIFICACIONES ===================== -->
+<!-- Diferencias de tiempo con respecto al primero en formato de duración ISO 8601 (PT1M45S) -->
+<!ELEMENT clasificacion (clasificacionEtapa,
+                         clasificacionGeneral,
+                         clasificacionEquipos)>
+
+<!-- Tres primeros de la etapa: el tiempo del primero está en tiempoGanador -->
+<!ELEMENT clasificacionEtapa (clasificado1, clasificado2, clasificado3)>
+<!ELEMENT clasificado1 (#PCDATA)>
+<!ELEMENT clasificado2 (#PCDATA)>
+<!ATTLIST clasificado2 diferencia CDATA #REQUIRED>
+<!ELEMENT clasificado3 (#PCDATA)>
+<!ATTLIST clasificado3 diferencia CDATA #REQUIRED>
+
+<!-- Tres primeros de la clasificación general después de la etapa -->
+<!ELEMENT clasificacionGeneral (clasificado1General, clasificado2General, clasificado3General)>
+<!ELEMENT clasificado1General (#PCDATA)>
+<!ATTLIST clasificado1General tiempo CDATA #IMPLIED>
+<!ELEMENT clasificado2General (#PCDATA)>
+<!ATTLIST clasificado2General diferencia CDATA #REQUIRED>
+<!ELEMENT clasificado3General (#PCDATA)>
+<!ATTLIST clasificado3General diferencia CDATA #REQUIRED>
+
+<!-- Tres primeros equipos de la clasificación por equipos después de la etapa -->
+<!ELEMENT clasificacionEquipos (equipo1, equipo2, equipo3)>
+<!ELEMENT equipo1 (#PCDATA)>
+<!ATTLIST equipo1 tiempo CDATA #IMPLIED>
+<!ELEMENT equipo2 (#PCDATA)>
+<!ATTLIST equipo2 diferencia CDATA #REQUIRED>
+<!ELEMENT equipo3 (#PCDATA)>
+<!ATTLIST equipo3 diferencia CDATA #REQUIRED>

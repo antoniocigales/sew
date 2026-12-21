@@ -1,0 +1,182 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ayuda</title>
+
+    <meta name="author" content="Antonio Cigales Roces" />
+    <meta name="description" content="Documento ayuda.html del proyecto LaVuelta2026" />
+   
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+
+    <link rel="icon" href="multimedia/icono.ico" />
+
+    <!--Scripts del menú para móviles y del buscador-->
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1><a href="index.html" title="Página de inicio de LaVuelta2026">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a>
+            <a href="ciclista.html" title="Información sobre el ciclista">Ciclista</a>
+            <a href="equipo.html" title="Información sobre el equipo del ciclista">Equipo</a>
+            <a href="etapa.html" title="Información sobre la etapa de La Vuelta 2026">Etapa</a>
+            <a href="meteorologia.html" title="Previsión meteorológica de la etapa">Meteorología</a>
+            <a href="clasificaciones.html" title="Clasificaciones de La Vuelta 2026">Clasificaciones</a>
+            <a href="juegos.html" title="Juegos sobre La Vuelta 2026">Juegos</a>
+            <a href="ayuda.html" aria-current="page" title="Ayuda sobre el uso del sitio web">Ayuda</a>
+        </nav>
+    </header>
+
+    <search aria-label="Buscador">
+        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
+
+
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html" title="Página de inicio de LaVuelta2026">Inicio</a></li>
+            <li>&gt;&gt;</li>
+            <li>Ayuda</li>
+        </ol>
+    </nav>
+
+    <main>
+
+    <h2>Ayuda</h2>
+
+    <section>
+        <h3>Inicio</h3>
+        <p>
+            Página de entrada al sitio. Desde su menú de navegación se puede acceder a cualquier otro
+            documento del proyecto. Al cargar la página se muestra un carrusel con cinco fotografías de
+            La Vuelta obtenidas del servicio web Flickr, que cambian automáticamente cada tres segundos.
+            Debajo del carrusel aparece una sección de noticias sobre La Vuelta 2026 y el equipo
+            Q36.5, obtenidas del servicio web TheNewsApi, con el titular, la entradilla y un enlace a
+            la fuente de cada noticia.
+        </p>
+    </section>
+    <section>
+        <h3>Ciclista</h3>
+        <p>
+            Muestra los datos personales de Xabier Mikel Azparren, su fotografía, los equipos en los que
+            ha corrido y una tabla con sus resultados de la temporada 2025. La fotografía se adapta al dispositivo:
+            se carga una imagen distinta en móviles, tablets y ordenadores. La sección Multimedia incluye
+            un enlace a la página del equipo PINARELLO-Q36.5 PRO CYCLING TEAM en la web de La Vuelta,
+            el vídeo de presentación del equipo con sus controles de reproducción y un audio con la
+            historia del equipo.
+        </p>
+    </section>
+    <section>
+        <h3>Equipo</h3>
+        <p>
+            Presenta el equipo PINARELLO-Q36.5 PRO CYCLING TEAM. Bajo el título se genera con JavaScript
+            una sección con el nombre del equipo, su código UCI y el país al que representa, una lista con
+            su director y su categoría, y un enlace a la ficha del equipo en la web oficial de La Vuelta.
+            La sección Alineación de corredores se rellena con JavaScript leyendo el fichero lavuelta.json
+            del proyecto: contiene ocho tarjetas, una por cada corredor real del equipo en La Vuelta 2026,
+            ordenadas por dorsal, con el nombre y apellidos, un icono de ciclista, el dorsal, la fecha de
+            nacimiento y la nacionalidad.
+        </p>
+    </section>
+    <section>
+        <h3>Etapa</h3>
+        <p>
+            Muestra la información de la etapa 13 de La Vuelta 2026, de Almuñécar a Loja. Al abrir el
+            documento aparece un selector para cargar desde el equipo el archivo etapaEsquema.xml de la
+            etapa. Una vez seleccionado, JavaScript lee el archivo y genera el contenido: el título
+            pasa a indicar el número de la etapa, las localidades de salida y llegada y su fecha; la
+            sección Datos contiene la longitud, el desnivel, el tiempo del ganador y las coordenadas de
+            la salida y la meta, junto con los enlaces de referencia, que se abren en una pestaña nueva;
+            la sección Clasificaciones muestra la clasificación de la etapa, la general y la general por
+            equipos; la sección Multimedia incluye las fotografías, vídeos y sonidos de la etapa, y la
+            sección Altimetría muestra el gráfico del perfil de la etapa. Debajo, la sección Mapa dinámico
+            dibuja el recorrido de la etapa, leído del archivo etapa.kml del proyecto, como una línea sobre
+            un mapa de OpenStreetMap (proveedor Leaflet), con un marcador en la salida. El mapa aparece
+            centrado en la salida y se puede desplazar y ampliar con el ratón, con los dedos o con los
+            botones + y −. Tras cargar el archivo, el selector desaparece.
+        </p>
+    </section>
+    <section>
+        <h3>Meteorología</h3>
+        <p>
+            Muestra información sobre Almuñécar, la ciudad de salida de la etapa. Esta información se
+            genera mediante JavaScript al cargar la página: una sección con el nombre de la ciudad y su
+            país, una lista con el gentilicio y la población, y un párrafo con las coordenadas del centro
+            de la ciudad. A continuación se muestra el tiempo meteorológico actual en Almuñécar,
+            obtenido del servicio web OpenWeatherMap: un icono con el estado del cielo y una lista con
+            la temperatura, la sensación térmica, la humedad, la presión atmosférica, la velocidad y
+            dirección del viento y las horas de salida y puesta del sol.
+        </p>
+    </section>
+    <section>
+        <h3>Clasificaciones</h3>
+        <p>
+            Documento reservado para las clasificaciones de La Vuelta 2026. Por ahora solo contiene
+            su título; su contenido se añadirá en próximas versiones del proyecto.
+        </p>
+    </section>
+    <section>
+        <h3>Juegos</h3>
+        <p>
+            Contiene un formulario con preguntas sobre la etapa: número, fecha, lugares de salida y
+            llegada, tipo de etapa, hitos, dureza, longitud, desnivel y una breve descripción.
+            Al pulsar el botón Enviar respuestas, JavaScript corrige el formulario y muestra debajo
+            un mensaje con el nombre del participante, los puntos obtenidos (un punto por cada
+            respuesta correcta), la dureza asignada a la etapa y la descripción escrita. La página no
+            se recarga al enviar, y si se cambian las respuestas y se vuelve a pulsar el botón, el
+            mensaje anterior se sustituye por la nueva calificación.
+        </p>
+    </section>
+    <section>
+        <h3>Ayuda</h3>
+        <p>
+            La finalidad de este documento es ayudar al usuario a entender cómo usar cada sección de la web.
+        </p>
+        <p>
+            Todos los documentos comparten la misma estructura: una cabecera con el título del proyecto
+            y el menú de navegación, un contenido principal propio de cada documento y un pie de página
+            con el nombre del autor y un enlace para enviarle un correo electrónico. En la pestaña del
+            navegador se muestra el icono del proyecto. Todo el sitio utiliza la misma tipografía y una
+            gama cromática en rojo oscuro, crema, blanco y negro que cumple el nivel AAA de contraste
+            de las pautas de accesibilidad.
+        </p>
+        <p>
+            El título LaVuelta2026 de la cabecera es un enlace a la página de inicio y en el menú de
+            navegación se destaca la opción del documento que se está visualizando. Debajo de la cabecera,
+            las migas de navegación muestran el camino desde Inicio hasta el documento actual. La página se
+            adapta al tamaño de la pantalla: en tabletas y móviles las migas se ocultan y el menú de
+            navegación queda oculto bajo un botón ☰ situado debajo del título. Al pulsarlo, el menú se
+            despliega en columna y el botón cambia a x; al pulsarlo de nuevo, el menú se cierra.
+        </p>
+        <p>
+            Debajo de la cabecera, a la derecha, hay un buscador que permite localizar un texto dentro del
+            documento que se está visualizando. Para buscar, se escribe el texto en la caja de búsqueda y se
+            pulsa la tecla Intro o el icono de la lupa. Todas las apariciones del texto, sin distinguir entre
+            mayúsculas y minúsculas, se resaltan con fondo amarillo. Al realizar una nueva búsqueda se quita
+            el resaltado de la búsqueda anterior.
+        </p>
+    </section>
+</main>
+
+   <footer>
+    <p>Antonio Cigales Roces</p>
+    <address>
+        <a href="mailto:uo307137@uniovi.es" title="Enviar un correo electrónico al autor">uo307137@uniovi.es</a>
+    </address>
+</footer>
+    
+</body>
+</html>
