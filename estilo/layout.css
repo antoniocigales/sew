@@ -213,6 +213,40 @@ main video {
     height: auto;
 }
 
+/* Grupos de la sección Multimedia de la etapa: vídeos y audios en dos columnas */
+/* Especificidad: 003 */
+main > section > section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1em;
+    width: 100%;
+}
+
+/* Fotografías en tres columnas */
+/* Especificidad: 004 */
+main > section > section:has(img) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* El título de cada grupo ocupa toda la fila */
+/* Especificidad: 004 */
+main > section > section > h4 {
+    grid-column: 1 / -1;
+    margin: 1em 0 0;
+}
+
+/* Especificidad: 004 */
+main > section > section > audio {
+    width: 100%;
+}
+
+/* Altimetría: ocupa todo el ancho, igual que el mapa */
+/* Especificidad: 013 */
+main > section > img[src$="altimetria.svg"] {
+    width: 100%;
+}
+
 /* Contenedor del mapa dinámico de Leaflet: necesita una altura explícita para mostrarse.
    Se usa rem porque Leaflet fija un tamaño de letra de 12px en el contenedor (em quedaría pequeño) */
 /* Especificidad: 003 */
@@ -263,6 +297,12 @@ main > section > div {
     section:has(article + article) {
         grid-template-columns: repeat(2, 1fr); /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
     }
+
+    /* Fotografías de la etapa en dos columnas */
+    /* Especificidad: 004 */
+    main > section > section:has(img) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(3, minmax(0, 1fr)) */
+    }
 }
 
 /* ***************************************/
@@ -294,6 +334,13 @@ main > section > div {
     /* Especificidad: 003 */
     section:has(article + article) {
         grid-template-columns: 1fr; /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
+    }
+
+    /* Fotografías, vídeos y audios de la etapa en una columna */
+    /* Especificidad: 003, 004 */
+    main > section > section,
+    main > section > section:has(img) {
+        grid-template-columns: minmax(0, 1fr); /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, minmax(0, 1fr)) */
     }
 
     /* Especificidad: 001 */

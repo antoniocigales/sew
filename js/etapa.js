@@ -187,15 +187,30 @@ class Etapa {
         return tipos[extension] || tipoBase + "/" + extension;
     }
 
-    /* Tarea 9: sección "Multimedia" con todas las fotos, vídeos y sonidos */
+    /* Añade a la sección un grupo (subsección con un h4) con los elementos recibidos.
+       Si no hay elementos, no se crea el grupo */
+    agregarGrupo(seccion, titulo, elementos) {
+        if (elementos.length > 0) {
+            const grupo = $("<section></section>");
+            grupo.append($("<h4></h4>").text(titulo));
+            grupo.append(elementos);
+            seccion.append(grupo);
+        }
+    }
+
+    /* Tarea 9: sección "Multimedia" con todas las fotos, vídeos y sonidos,
+       separados en tres grupos */
     generarMultimedia() {
         const seccion = $("<section></section>");
         seccion.append($("<h3></h3>").text("Multimedia"));
 
         const nombreEtapa = this.dato("nombreEtapa");
+        const fotos = [];
+        const videos = [];
+        const audios = [];
 
         this.etapa.find("multimedia foto").each(function (indice, elemento) {
-            seccion.append($("<img />").attr({
+            fotos.push($("<img />").attr({
                 src: $(elemento).text().trim(),
                 alt: "Fotografía " + (indice + 1) + " de la etapa " + nombreEtapa
             }));
@@ -206,7 +221,7 @@ class Etapa {
             const video = $("<video></video>").attr("controls", "controls");
             video.append($("<source />").attr({ src: ruta, type: this.tipoMIME(ruta, "video") }));
             video.append("Tu navegador no puede reproducir este vídeo.");
-            seccion.append(video);
+            videos.push(video);
         }.bind(this));
 
         this.etapa.find("multimedia sonido").each(function (indice, elemento) {
@@ -214,8 +229,12 @@ class Etapa {
             const audio = $("<audio></audio>").attr("controls", "controls");
             audio.append($("<source />").attr({ src: ruta, type: this.tipoMIME(ruta, "audio") }));
             audio.append("Tu navegador no puede reproducir este audio.");
-            seccion.append(audio);
+            audios.push(audio);
         }.bind(this));
+
+        this.agregarGrupo(seccion, "Fotografías", fotos);
+        this.agregarGrupo(seccion, "Vídeos", videos);
+        this.agregarGrupo(seccion, "Audios", audios);
 
         $("main").append(seccion);
     }
