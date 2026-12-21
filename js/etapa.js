@@ -151,8 +151,12 @@ class Etapa {
         const lista = $("<ol></ol>");
         this.etapa.find("clasificacion > " + nombreElemento).children().each(function (indice, elemento) {
             const clasificado = $(elemento);
-            lista.append($("<li></li>").text(clasificado.text().trim() + " (" +
-                this.formatearTiempo(clasificado.attr("tiempo")) + ")"));
+            const diferencia = clasificado.attr("diferencia");
+            /* El primero lleva su tiempo; en la etapa ese tiempo es el elemento tiempoGanador */
+            const tiempo = diferencia
+                ? "a " + this.formatearTiempo(diferencia)
+                : this.formatearTiempo(clasificado.attr("tiempo") || this.dato("tiempoGanador"));
+            lista.append($("<li></li>").text(clasificado.text().trim() + " (" + tiempo + ")"));
         }.bind(this));
         seccion.append(lista);
     }
@@ -163,9 +167,9 @@ class Etapa {
         const seccion = $("<section></section>");
         seccion.append($("<h3></h3>").text("Clasificaciones"));
 
-        this.generarClasificacion(seccion, "Clasificación de la etapa", "clasificacionEtapaIndiv");
+        this.generarClasificacion(seccion, "Clasificación de la etapa", "clasificacionEtapa");
         this.generarClasificacion(seccion, "Clasificación general", "clasificacionGeneral");
-        this.generarClasificacion(seccion, "Clasificación general por equipos", "clasificacionEtapaEquipo");
+        this.generarClasificacion(seccion, "Clasificación general por equipos", "clasificacionEquipos");
 
         $("main").append(seccion);
     }
