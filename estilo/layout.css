@@ -374,6 +374,12 @@ main > section > div {
         overflow-x: auto;
     }
 
+    /* Enlaces largos (URL): se parten para no desbordar la pantalla */
+    /* Especificidad: 002 */
+    main a {
+        overflow-wrap: anywhere;
+    }
+
     /* Carrusel de imágenes de index.html: ocupa todo el ancho de la pantalla */
     /* Especificidad: 003 */
     article h2 + img {
