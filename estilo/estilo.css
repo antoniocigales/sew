@@ -86,19 +86,19 @@ header nav a[aria-current="page"] {
 /* ***************************************/
 
 /* Especificidad: 004 */
-header + search + nav > ol {
+header + div + nav > ol {
     list-style: none;
     font-size: 0.8em;
     padding-left: 0;
 }
 
 /* Especificidad: 005 */
-header + search + nav > ol > li {
+header + div + nav > ol > li {
     display: inline;
 }
 
 /* Especificidad: 015 */
-header + search + nav > ol > li:last-child {
+header + div + nav > ol > li:last-child {
     font-weight: bold;
 }
 

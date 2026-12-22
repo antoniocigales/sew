@@ -1,3 +1,16 @@
+<?php
+/* Vista clasificaciones.php del proyecto LaVuelta2026 (patrón MVC)
+   Autor: Antonio Cigales Roces */
+
+// Uso estricto de tipos
+declare(strict_types=1);
+// Incorpora la clase ControladorClasificaciones
+require_once 'php/controladorClasificaciones.php';
+// Crea una instancia del controlador
+$controlador = new ControladorClasificaciones();
+// Obtiene el contenido HTML que se incorpora al <main>
+$contenidoMain = $controlador->obtenerContenidoMain();
+?>
 <!DOCTYPE HTML>
 
 <html lang="es">
@@ -7,7 +20,7 @@
     <title>LaVuelta2026: Clasificaciones</title>
 
     <meta name="author" content="Antonio Cigales Roces" />
-    <meta name="description" content="Documento clasificaciones.html del proyecto LaVuelta2026" />
+    <meta name="description" content="Documento clasificaciones.php del proyecto LaVuelta2026" />
 
     <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
 
@@ -32,16 +45,20 @@
             <a href="equipo.html" title="Información sobre el equipo del ciclista">Equipo</a>
             <a href="etapa.html" title="Información sobre la etapa de La Vuelta 2026">Etapa</a>
             <a href="meteorologia.html" title="Previsión meteorológica de la etapa">Meteorología</a>
-            <a href="clasificaciones.html" aria-current="page" title="Clasificaciones de La Vuelta 2026">Clasificaciones</a>
+            <a href="clasificaciones.php" aria-current="page" title="Clasificaciones de La Vuelta 2026">Clasificaciones</a>
             <a href="juegos.html" title="Juegos sobre La Vuelta 2026">Juegos</a>
             <a href="ayuda.html" title="Ayuda sobre el uso del sitio web">Ayuda</a>
         </nav>
     </header>
 
-    <search aria-label="Buscador">
-        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
-        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
-    </search>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador32x32.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Zona privada de administración de LaVuelta2026"><img src="multimedia/admin32x32.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
 
     <nav aria-label="migas">
         <ol>
@@ -52,11 +69,8 @@
     </nav>
 
     <main>
-
-    <h2>Clasificaciones</h2>
-   <!-- contenido de clasificaciones.html  -->
-
-   </main>
+        <?= $contenidoMain ?>
+    </main>
 
    <footer>
     <p>Antonio Cigales Roces</p>

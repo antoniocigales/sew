@@ -33,16 +33,20 @@
             <a href="equipo.html" title="Información sobre el equipo del ciclista">Equipo</a>
             <a href="etapa.html" title="Información sobre la etapa de La Vuelta 2026">Etapa</a>
             <a href="meteorologia.html" title="Previsión meteorológica de la etapa">Meteorología</a>
-            <a href="clasificaciones.html" title="Clasificaciones de La Vuelta 2026">Clasificaciones</a>
+            <a href="clasificaciones.php" title="Clasificaciones de La Vuelta 2026">Clasificaciones</a>
             <a href="juegos.html" title="Juegos sobre La Vuelta 2026">Juegos</a>
             <a href="ayuda.html" aria-current="page" title="Ayuda sobre el uso del sitio web">Ayuda</a>
         </nav>
     </header>
 
-    <search aria-label="Buscador">
-        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
-        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
-    </search>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador32x32.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Zona privada de administración de LaVuelta2026"><img src="multimedia/admin32x32.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
 
 
     <nav aria-label="migas">
@@ -124,8 +128,27 @@
     <section>
         <h3>Clasificaciones</h3>
         <p>
-            Documento reservado para las clasificaciones de La Vuelta 2026. Por ahora solo contiene
-            su título; su contenido se añadirá en próximas versiones del proyecto.
+            Muestra las clasificaciones oficiales de La Vuelta 2026 tras la última etapa cargada en la base
+            de datos del servidor. El título indica el número de la etapa, sus localidades de salida y
+            llegada y su fecha. Debajo aparecen tres secciones: la clasificación de la etapa, la
+            clasificación general individual, que suma los tiempos de todas las etapas con sus
+            bonificaciones y penalizaciones y no incluye a los corredores que han abandonado, y la
+            clasificación general por equipos, que suma en cada etapa los tres mejores tiempos de cada
+            equipo. Cada sección termina con un enlace para volver al principio de la página. Si la base de
+            datos todavía no tiene clasificaciones cargadas, se muestra un aviso.
+        </p>
+    </section>
+    <section>
+        <h3>Admin</h3>
+        <p>
+            Zona privada de administración de la base de datos, a la que se accede con el enlace Admin
+            situado junto al buscador. Primero hay que iniciar sesión con el usuario y la contraseña del
+            administrador; si los datos no son correctos, se muestra un mensaje de error. Una vez iniciada
+            la sesión, los botones permiten crear, borrar y reinicializar (vaciar) la base de datos, cargar
+            las etapas desde un archivo CSV, los equipos y corredores desde un archivo JSON y los abandonos
+            desde un archivo XML, y obtener de la web oficial de La Vuelta las clasificaciones de todas las
+            etapas hasta la etapa que se indique. El resultado de cada operación aparece en la sección
+            Mensajes de las acciones. El botón Cerrar sesión sale de la zona privada.
         </p>
     </section>
     <section>
@@ -162,7 +185,8 @@
             despliega en columna y el botón cambia a x; al pulsarlo de nuevo, el menú se cierra.
         </p>
         <p>
-            Debajo de la cabecera, a la derecha, hay un buscador que permite localizar un texto dentro del
+            Debajo de la cabecera, a la derecha, están las herramientas: el enlace Admin, que lleva a la
+            zona privada de administración, y un buscador que permite localizar un texto dentro del
             documento que se está visualizando. Para buscar, se escribe el texto en la caja de búsqueda y se
             pulsa la tecla Intro o el icono de la lupa. Todas las apariciones del texto, sin distinguir entre
             mayúsculas y minúsculas, se resaltan con fondo amarillo. Al realizar una nueva búsqueda se quita

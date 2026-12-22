@@ -36,7 +36,7 @@ class Formulario {
         }
 
         const fechaEtapa = form.querySelector("input[name=\"fechaEtapa\"]").value;
-        if (fechaEtapa === "2026-08-20") {
+        if (fechaEtapa === "2026-09-04") {
             this.puntuacion++;
         }
 
@@ -51,22 +51,25 @@ class Formulario {
         }
 
         const tipoEtapa = form.querySelector("input[name=\"tipoEtapa\"]:checked");
-        if (tipoEtapa !== null && tipoEtapa.value === "montana") {
+        if (tipoEtapa !== null && tipoEtapa.value === "mediaMontana") {
             this.puntuacion++;
         }
 
-        const hitos = form.querySelector("input[name=\"hitos\"]:checked");
-        if (hitos !== null && hitos.value === "puertoMontana") {
+        // Puede haber varias casillas marcadas: deben ser exactamente los hitos de la etapa
+        // (el sprint intermedio de Tocón también da bonificación)
+        const hitosCorrectos = ["puertoMontana", "sprintIntermedio", "sprintBonificado"];
+        const hitos = Array.from(form.querySelectorAll("input[name=\"hitos\"]:checked"), casilla => casilla.value);
+        if (hitos.length === hitosCorrectos.length && hitosCorrectos.every(hito => hitos.includes(hito))) {
             this.puntuacion++;
         }
 
         const longitudEtapa = form.querySelector("input[name=\"longitudEtapa\"]").value;
-        if (longitudEtapa !== "" && Number(longitudEtapa) === 500) {
+        if (longitudEtapa !== "" && Number(longitudEtapa) === 192.8) {
             this.puntuacion++;
         }
 
         const desnivelEtapa = form.querySelector("input[name=\"desnivelEtapa\"]").value;
-        if (desnivelEtapa !== "" && Number(desnivelEtapa) === 5000) {
+        if (desnivelEtapa !== "" && Number(desnivelEtapa) === 3404) {
             this.puntuacion++;
         }
 

@@ -20,7 +20,7 @@ body {
     display: grid;
     grid-template-areas:
         "cabecera"
-        "buscador"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
@@ -38,7 +38,7 @@ header {
 }
 
 /* Especificidad: 004 */
-body > header + search + nav {
+body > header + div + nav {
     grid-area: migas;
     padding: 0 1em;
 }
@@ -71,7 +71,8 @@ footer address {
 header > nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5em 1em;
+    row-gap: 0.5em;
+    column-gap: 1em;
 }
 
 /* Botón del menú para móviles: oculto en escritorio */
@@ -81,24 +82,42 @@ header > button {
 }
 
 /* ***************************************/
-/* Buscador                              */
+/* Herramientas: Buscador y Admin        */
 /* ***************************************/
 
+/* Contenedor de las herramientas (Flexbox en fila) */
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin: 0.5em 1em 0.5em 0;
+}
+
+/* Buscador: solo conserva el borde y la alineación interna de la lupa y el campo */
 /* Especificidad: 001 */
 search {
-    grid-area: buscador;
-    justify-self: end;
     display: flex;
     align-items: center;
     gap: 0.5em;
     padding: 0.2em 0.5em;
-    margin: 0.5em 1em 0.5em 0;
     border: 0.1em solid var(--color-principal); /* ADVERTENCIA: las variables CSS no se comprueban estáticamente; --color-principal está definida en :root (estilo.css) */
+}
+
+/* Enlace Admin: icono y texto alineados */
+/* Especificidad: 003 */
+div:has(search) > a {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
 }
 
 /* Especificidad: 003 */
 search > label > img {
     display: block;
+    width: 1.2em;
     height: 1.2em;
     cursor: pointer;
 }
@@ -261,12 +280,13 @@ main > section > div {
 @media (max-width: 1024px) {
 
     /* Especificidad: 004 */
-    body > header + search + nav {
+    body > header + div + nav {
         display: none;
     }
 
-    /* Especificidad: 001 */
-    header {
+    /* Especificidad: 001, 002 */
+    header,
+    div:has(search) {
         flex-direction: column;
         align-items: stretch; /* ADVERTENCIA: redefinición de la propiedad con valor original center */
     }
@@ -290,7 +310,7 @@ main > section > div {
     header > nav.abierto {
         display: flex; /* ADVERTENCIA: redefinición de la propiedad con valor original none */
         flex-direction: column;
-        gap: 1em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em 1em */
+        row-gap: 1em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em */
     }
 
     /* Especificidad: 003 */
@@ -310,25 +330,12 @@ main > section > div {
 /* ***************************************/
 @media (max-width: 768px) {
 
-    /* Especificidad: 002 */
-    header > button {
-        display: block; /* ADVERTENCIA: redefinición de la propiedad con valor original none */
-        margin-bottom: 0.5em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em (media query de tabletas); se repite porque el botón se configura en ambas media queries */
-    }
+    /* El botón del menú y la visibilidad del menú cerrado/abierto se heredan de la media query de tabletas (mismos valores) */
 
     /* Menú cerrado */
     /* Especificidad: 002 */
     header > nav {
-        display: none; /* ADVERTENCIA: redefinición de la propiedad con valor original flex */
         align-items: center;
-    }
-
-    /* Menú abierto */
-    /* Especificidad: 012 */
-    header > nav.abierto {
-        display: flex; /* ADVERTENCIA: redefinición de la propiedad con valor original none */
-        flex-direction: column; /* ADVERTENCIA: redefinición de la propiedad con valor original column (media query de tabletas); se repite porque el menú abierto se configura en ambas media queries */
-        gap: 1em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em 1em */
     }
 
     /* Especificidad: 003 */
@@ -358,6 +365,13 @@ main > section > div {
     /* Especificidad: 003 */
     main > section > div {
         height: 24rem; /* ADVERTENCIA: redefinición de la propiedad con valor original 34rem */
+    }
+
+    /* Tablas de clasificaciones (texto preformateado): letra más pequeña y desplazamiento lateral si no caben */
+    /* Especificidad: 001 */
+    pre {
+        font-size: 0.75em;
+        overflow-x: auto;
     }
 
     /* Carrusel de imágenes de index.html: ocupa todo el ancho de la pantalla */

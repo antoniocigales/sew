@@ -86,13 +86,26 @@ class Ciudad {
             humedad: xml.find("humidity").attr("value"),
             presion: xml.find("pressure").attr("value"),
             velocidadViento: xml.find("wind speed").attr("value"),
-            direccionViento: xml.find("wind direction").attr("name"),
+            direccionViento: this.traducirDireccion(xml.find("wind direction").attr("code"),
+                xml.find("wind direction").attr("name")),
             gradosViento: xml.find("wind direction").attr("value"),
             salidaSol: horaLocal(xml.find("city sun").attr("rise")),
             puestaSol: horaLocal(xml.find("city sun").attr("set")),
             descripcion: xml.find("weather").attr("value"),
             icono: xml.find("weather").attr("icon")
         };
+    }
+
+    /* OpenWeatherMap da el nombre de la dirección del viento en inglés;
+       se traduce a partir de su código (N, NNE, NE...) */
+    traducirDireccion(codigo, nombre) {
+        const direcciones = {
+            N: "Norte", NNE: "Nornoreste", NE: "Noreste", ENE: "Estenoreste",
+            E: "Este", ESE: "Estesureste", SE: "Sureste", SSE: "Sursureste",
+            S: "Sur", SSW: "Sursuroeste", SW: "Suroeste", WSW: "Oestesuroeste",
+            W: "Oeste", WNW: "Oestenoroeste", NW: "Noroeste", NNW: "Nornoroeste"
+        };
+        return direcciones[codigo] || nombre;
     }
 
     /* Añade a meteorologia.html una sección con el icono y una lista
@@ -127,7 +140,7 @@ class Ciudad {
 }
 
 const ciudad = new Ciudad("Almuñécar", "España", "Almuñequero/a");
-ciudad.rellenarAtributos(27938, 36.7339, -3.6907, 24);
+ciudad.rellenarAtributos(27715, 36.7339, -3.6907, 14);
 
 const seccionCiudad = document.createElement("section");
 
